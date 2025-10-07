@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Монополия — Финансовые транзакции</title>
+    <style>
+      :root {
+        --bg: #0f172a; /* slate-900 */
+        --panel: #111827; /* gray-900 */
+        --muted: #1f2937; /* gray-800 */
+        --card: #0b1220; /* deep */
+        --text: #e5e7eb; /* gray-200 */
+        --text-dim: #94a3b8; /* slate-400 */
+        --accent: #22c55e; /* green-500 */
+        --accent-2: #3b82f6; /* blue-500 */
+        --danger: #ef4444; /* red-500 */
+        --warning: #f59e0b; /* amber-500 */
+        --border: #172036; /* subtle */
+        --badge-bg: #0b3b23; /* green tint */
+        --badge-txt: #86efac; /* green-300 */
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(
+          1200px 800px at 20% 0%,
+          #102347 0%,
+          var(--bg) 50%,
+          #0b1020 100%
+        );
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 16px 56px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent-2), #06b6d4);
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+      }
+
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      .subtitle {
+        color: var(--text-dim);
+        font-size: 13px;
+        margin-top: 2px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 16px;
+      }
+      @media (max-width: 980px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.008)
+        );
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 10px 40px rgba(2, 6, 23, 0.6);
+      }
+
+      .section-title {
+        font-weight: 700;
+        margin: 0 0 12px 0;
+        font-size: 14px;
+        letter-spacing: 0.2px;
+        color: var(--text);
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+      .row.spaced {
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 120px;
+        flex: 1;
+        position: relative;
+      }
+      label {
+        font-size: 12px;
+        color: var(--text-dim);
+      }
+      input,
+      select {
+        background: #0b1324;
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        border-radius: 10px;
+        outline: none;
+      }
+      input,
+      select {
+        width: 100%;
+      }
+      input:focus,
+      select:focus {
+        border-color: #2956a8;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      }
+
+      .btn {
+        background: #0d1a33;
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 150ms ease;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn.primary {
+        background: linear-gradient(135deg, #2563eb, #22c55e);
+        border: none;
+      }
+      .btn.success {
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+        border: none;
+      }
+      .btn.warn {
+        background: linear-gradient(135deg, #ea580c, #f59e0b);
+        border: none;
+      }
+      .btn.danger {
+        background: linear-gradient(135deg, #ef4444, #f43f5e);
+        border: none;
+      }
+
+      .players {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .player {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1.2fr auto;
+        gap: 10px;
+        align-items: center;
+        padding: 12px;
+        background: #0a1426;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      @media (max-width: 860px) {
+        .player {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 1120px) and (min-width: 861px) {
+        .player {
+          grid-template-columns: 1fr 1fr;
+        }
+        .player > :nth-child(1) {
+          grid-column: 1 / 2;
+        }
+        .player > :nth-child(2) {
+          grid-column: 2 / 3;
+          justify-self: end;
+        }
+        .player > :nth-child(3) {
+          grid-column: 1 / 2;
+        }
+        .player > :nth-child(4) {
+          grid-column: 2 / 3;
+          justify-self: end;
+        }
+      }
+
+      .name {
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .badge {
+        background: var(--badge-bg);
+        color: var(--badge-txt);
+        border: 1px solid #295f4a;
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 999px;
+      }
+      .muted {
+        color: var(--text-dim);
+      }
+
+      .balance {
+        font-variant-numeric: tabular-nums;
+        font-weight: 800;
+        white-space: nowrap;
+        justify-self: end;
+      }
+      .balance.negative {
+        color: var(--warning);
+      }
+      .balance.eliminated {
+        color: var(--danger);
+        text-decoration: line-through;
+        opacity: 0.8;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .player .actions {
+        justify-self: end;
+      }
+      .actions .btn {
+        white-space: nowrap;
+      }
+
+      .amount {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .amount.inline {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+      }
+
+      .history {
+        display: grid;
+        gap: 8px;
+        max-height: 520px;
+        overflow: auto;
+        padding-right: 4px;
+      }
+      .history-item {
+        background: #0a1426;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+      }
+      .time {
+        color: var(--text-dim);
+        font-size: 12px;
+      }
+      .desc {
+        white-space: pre-wrap;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .pill {
+        background: #0c1323;
+        border: 1px solid var(--border);
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: var(--text-dim);
+      }
+      .link {
+        color: #93c5fd;
+        text-decoration: underline dotted;
+        cursor: pointer;
+      }
+
+      /* Подсказки для полей с миллионами/тысячами */
+      .field.with-hint {
+        padding-bottom: 0;
+      }
+      .hint {
+        position: absolute;
+        right: 0;
+        bottom: 2px;
+        font-size: 12px;
+        color: var(--text-dim);
+        pointer-events: none;
+      }
+      /* Ровняем нижнюю линию полей в формах */
+      #addPlayerForm .field {
+        padding-bottom: 18px;
+      }
+      #transferForm .field {
+        padding-bottom: 18px;
+      }
+
+      /* --- Board --- */
+      .board-toolbar {
+        display: flex;
+        gap: 10px;
+        align-items: end;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(140px, 1fr));
+        gap: 10px;
+      }
+      @media (max-width: 980px) {
+        .board {
+          grid-template-columns: repeat(2, minmax(140px, 1fr));
+        }
+      }
+      .cell {
+        background: #0a1426;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        display: grid;
+        gap: 6px;
+        cursor: pointer;
+        transition: transform 120ms ease, box-shadow 120ms ease,
+          border-color 120ms ease;
+      }
+      .cell:hover {
+        transform: translateY(-1px);
+        border-color: #2956a8;
+        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+      }
+      .cell-title {
+        font-weight: 700;
+      }
+      .cell-amount {
+        font-variant-numeric: tabular-nums;
+      }
+      .cell.negative .cell-amount {
+        color: var(--warning);
+      }
+      .cell.positive .cell-amount {
+        color: var(--accent);
+      }
+      .cell.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        filter: grayscale(0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="title">
+          <div class="logo">M</div>
+          <div>
+            <h1>Монополия — транзакции</h1>
+            <div class="subtitle">
+              Добавляйте игроков, списывайте/начисляйте, переводите,
+              просматривайте историю. Всё автосохраняется.
+            </div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <span class="pill" id="gameStatus">Новая игра</span>
+          <button class="btn" id="resetBtn" title="Начать заново">
+            Сбросить
+          </button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <div class="section-title">Игроки</div>
+          <form id="addPlayerForm" class="row" autocomplete="off">
+            <div class="field" style="min-width: 220px; flex: 2">
+              <label for="playerName">Имя игрока</label>
+              <input
+                id="playerName"
+                type="text"
+                placeholder="Например, Игрок 1"
+                required
+              />
+            </div>
+            <div class="field with-hint" style="max-width: 240px">
+              <label>Стартовый баланс</label>
+              <div class="amount">
+                <input
+                  id="startMillions"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  value="15"
+                />
+                <input
+                  id="startThousands"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="999"
+                  step="1"
+                  value="0"
+                />
+              </div>
+              <div class="hint">млн / тыс</div>
+            </div>
+            <div
+              class="field"
+              style="min-width: 160px; max-width: 200px; align-self: end"
+            >
+              <label>&nbsp;</label>
+              <button class="btn primary" type="submit">Добавить игрока</button>
+            </div>
+          </form>
+
+          <div class="players" id="players"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">Операции</div>
+
+          <div class="card" style="padding: 12px; margin-bottom: 12px">
+            <div class="section-title" style="margin: 0 0 8px 0">
+              Игровое поле
+            </div>
+            <div class="board-toolbar">
+              <div class="field" style="min-width: 220px; max-width: 280px">
+                <label for="boardPlayer">Активный игрок</label>
+                <select id="boardPlayer"></select>
+              </div>
+              <div class="muted" style="font-size: 12px">
+                Нажмите на клетку, чтобы применить её эффект к выбранному игроку
+              </div>
+            </div>
+            <div class="board" id="board"></div>
+          </div>
+
+          <div class="card" style="padding: 12px; margin-bottom: 12px">
+            <div class="section-title" style="margin: 0 0 8px 0">
+              Перевод между игроками
+            </div>
+            <form id="transferForm" class="row" autocomplete="off">
+              <div class="field">
+                <label for="fromPlayer">От кого</label>
+                <select id="fromPlayer"></select>
+              </div>
+              <div class="field">
+                <label for="toPlayer">Кому</label>
+                <select id="toPlayer"></select>
+              </div>
+              <div class="field with-hint" style="min-width: 220px">
+                <label>Сумма</label>
+                <div class="amount">
+                  <input
+                    id="transferMillions"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="1"
+                    value="0"
+                  />
+                  <input
+                    id="transferThousands"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="999"
+                    step="1"
+                    value="0"
+                  />
+                </div>
+                <div class="hint">млн / тыс</div>
+              </div>
+              <div
+                class="field"
+                style="min-width: 160px; max-width: 180px; align-self: end"
+              >
+                <label>&nbsp;</label>
+                <button class="btn success" type="submit">Перевести</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="section-title" style="margin-top: 8px">История</div>
+          <div class="history" id="history"></div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      // --- Модель и постоянные значения ---
+      const START_MILLIONS_DEFAULT = 15; // млн
+      const LIMIT_NEGATIVE_MILLIONS = -5; // допустимый отрицательный баланс (млн)
+      const THOUSANDS_PER_MILLION = 1000;
+
+      // Статичное игровое поле: каждая клетка имеет эффект (в тыс.)
+      const boardCells = [
+        { id: 1, title: "Налог", deltaThousands: -500 }, // -500 тыс
+        { id: 2, title: "Премия", deltaThousands: 2000 }, // +2 млн
+        { id: 3, title: "Штраф", deltaThousands: -1200 }, // -1 млн 200 тыс
+        { id: 4, title: "Находка", deltaThousands: 150 }, // +150 тыс
+        { id: 5, title: "Аренда", deltaThousands: -800 }, // -800 тыс
+        { id: 6, title: "Дивиденды", deltaThousands: 3000 }, // +3 млн
+        { id: 7, title: "Ремонт", deltaThousands: -3000 }, // -3 млн
+        { id: 8, title: "Кэшбэк", deltaThousands: 250 }, // +250 тыс
+      ];
+
+      /**
+       * Внутренняя единица хранения: тысячи (целое число)
+       * 1 млн = 1000 тыс
+       */
+      function toThousands(millions, thousands) {
+        const m = Number(millions) || 0;
+        const t = Number(thousands) || 0;
+        const clampedThousands = Math.max(0, Math.min(999, t));
+        return m * THOUSANDS_PER_MILLION + clampedThousands;
+      }
+
+      function splitThousands(totalThousands) {
+        const sign = totalThousands < 0 ? -1 : 1;
+        const abs = Math.abs(totalThousands);
+        const millions = Math.floor(abs / THOUSANDS_PER_MILLION);
+        const thousands = abs % THOUSANDS_PER_MILLION;
+        return { sign, millions, thousands };
+      }
+
+      function formatThousands(totalThousands) {
+        const { sign, millions, thousands } = splitThousands(totalThousands);
+        const parts = [];
+        if (millions !== 0) parts.push(`${millions}\u00A0млн`);
+        if (thousands !== 0 || millions === 0)
+          parts.push(`${thousands}\u00A0тыс`);
+        const s = parts.join("\u00A0");
+        return sign < 0 ? `- ${s}` : s;
+      }
+
+      function nowTime() {
+        const dt = new Date();
+        const d = String(dt.getDate()).padStart(2, "0");
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const y = String(dt.getFullYear());
+        const hh = String(dt.getHours()).padStart(2, "0");
+        const mm = String(dt.getMinutes()).padStart(2, "0");
+        const ss = String(dt.getSeconds()).padStart(2, "0");
+        return `${d}.${m}.${y} ${hh}:${mm}:${ss}`;
+      }
+
+      // --- Состояние ---
+      const state = {
+        players: [], // {id, name, balanceThousands, eliminated}
+        history: [], // {time, text}
+        nextId: 1,
+        createdAt: null,
+        lastUpdatedAt: null,
+      };
+
+      // --- Persistence ---
+      const STORAGE_KEY = "monopoly-finance-state-v1";
+
+      function saveState() {
+        state.lastUpdatedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderGameStatus();
+      }
+
+      function loadState() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        try {
+          const loaded = JSON.parse(raw);
+          if (
+            !loaded ||
+            !Array.isArray(loaded.players) ||
+            !Array.isArray(loaded.history)
+          )
+            return false;
+          state.players = loaded.players;
+          state.history = loaded.history;
+          state.nextId =
+            loaded.nextId || Math.max(0, ...state.players.map((p) => p.id)) + 1;
+          state.createdAt = loaded.createdAt || new Date().toISOString();
+          state.lastUpdatedAt = loaded.lastUpdatedAt || state.createdAt;
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function clearState() {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+
+      // --- Мутации и бизнес-логика ---
+      function addHistory(text) {
+        state.history.unshift({ time: nowTime(), text });
+      }
+
+      function addPlayer(name, startThousands) {
+        const id = state.nextId++;
+        const player = {
+          id,
+          name: name.trim() || `Игрок ${id}`,
+          balanceThousands: startThousands,
+          eliminated: false,
+        };
+        state.players.push(player);
+        addHistory(
+          `Добавлен игрок "${
+            player.name
+          }" со стартовым балансом ${formatThousands(startThousands)}`
+        );
+        saveState();
+        render();
+      }
+
+      function findPlayer(id) {
+        return state.players.find((p) => p.id === id);
+      }
+
+      function recalcElimination(player) {
+        const minAllowed = LIMIT_NEGATIVE_MILLIONS * THOUSANDS_PER_MILLION; // отрицательное число
+        if (player.balanceThousands < minAllowed) {
+          if (!player.eliminated) {
+            player.eliminated = true;
+            addHistory(
+              `Игрок "${player.name}" выбыл из игры (баланс ${formatThousands(
+                player.balanceThousands
+              )})`
+            );
+          }
+        }
+      }
+
+      function creditPlayer(playerId, deltaThousands) {
+        const p = findPlayer(playerId);
+        if (!p || p.eliminated) return false;
+        p.balanceThousands += deltaThousands;
+        addHistory(
+          `Игрок "${p.name}" получил ${formatThousands(
+            deltaThousands
+          )} → баланс ${formatThousands(p.balanceThousands)}`
+        );
+        recalcElimination(p);
+        saveState();
+        render();
+        return true;
+      }
+
+      function debitPlayer(playerId, deltaThousands) {
+        const p = findPlayer(playerId);
+        if (!p || p.eliminated) return false;
+        p.balanceThousands -= deltaThousands;
+        addHistory(
+          `Игрок "${p.name}" потерял ${formatThousands(
+            deltaThousands
+          )} → баланс ${formatThousands(p.balanceThousands)}`
+        );
+        recalcElimination(p);
+        saveState();
+        render();
+        return true;
+      }
+
+      function transfer(fromId, toId, amountThousands) {
+        if (fromId === toId) return false;
+        const from = findPlayer(fromId);
+        const to = findPlayer(toId);
+        if (!from || !to || from.eliminated || to.eliminated) return false;
+
+        from.balanceThousands -= amountThousands;
+        to.balanceThousands += amountThousands;
+        addHistory(
+          `Перевод ${formatThousands(amountThousands)} от "${from.name}" к "${
+            to.name
+          }"\n` +
+            `→ Балансы: ${from.name}: ${formatThousands(
+              from.balanceThousands
+            )}, ${to.name}: ${formatThousands(to.balanceThousands)}`
+        );
+        recalcElimination(from);
+        recalcElimination(to);
+        saveState();
+        render();
+        return true;
+      }
+
+      // --- Рендер ---
+      const els = {
+        playersList: document.getElementById("players"),
+        history: document.getElementById("history"),
+        addPlayerForm: document.getElementById("addPlayerForm"),
+        playerName: document.getElementById("playerName"),
+        startMillions: document.getElementById("startMillions"),
+        startThousands: document.getElementById("startThousands"),
+        transferForm: document.getElementById("transferForm"),
+        fromPlayer: document.getElementById("fromPlayer"),
+        toPlayer: document.getElementById("toPlayer"),
+        transferMillions: document.getElementById("transferMillions"),
+        transferThousands: document.getElementById("transferThousands"),
+        resetBtn: document.getElementById("resetBtn"),
+        gameStatus: document.getElementById("gameStatus"),
+        board: document.getElementById("board"),
+        boardPlayer: document.getElementById("boardPlayer"),
+      };
+
+      function renderGameStatus() {
+        const count = state.players.length;
+        const eliminated = state.players.filter((p) => p.eliminated).length;
+        const active = count - eliminated;
+        const updated = state.lastUpdatedAt
+          ? new Date(state.lastUpdatedAt)
+          : null;
+        els.gameStatus.textContent =
+          count === 0
+            ? "Новая игра"
+            : `Игроков: ${count} (в игре: ${active}) · обновлено ${
+                updated ? updated.toLocaleTimeString() : ""
+              }`;
+      }
+
+      function renderPlayers() {
+        const frag = document.createDocumentFragment();
+
+        state.players.forEach((player) => {
+          const row = document.createElement("div");
+          row.className = "player";
+
+          // Имя и статус
+          const name = document.createElement("div");
+          name.className = "name";
+          name.innerHTML =
+            `<span>${player.name}</span>` +
+            (player.eliminated ? ` <span class="badge">выбыл</span>` : "");
+
+          // Баланс
+          const balance = document.createElement("div");
+          const isNeg = player.balanceThousands < 0;
+          balance.className =
+            "balance" +
+            (player.eliminated ? " eliminated" : isNeg ? " negative" : "");
+          balance.textContent = formatThousands(player.balanceThousands);
+
+          // Поля суммы для начисления/списания
+          const amountBox = document.createElement("div");
+          amountBox.className = "amount inline";
+          const addM = document.createElement("input");
+          addM.type = "number";
+          addM.min = "0";
+          addM.step = "1";
+          addM.value = "0";
+          const addT = document.createElement("input");
+          addT.type = "number";
+          addT.min = "0";
+          addT.max = "999";
+          addT.step = "1";
+          addT.value = "0";
+          amountBox.append(addM, addT);
+
+          // Кнопки
+          const actions = document.createElement("div");
+          actions.className = "actions";
+          const btnCredit = document.createElement("button");
+          btnCredit.className = "btn success";
+          btnCredit.textContent = "Начислить";
+          btnCredit.disabled = player.eliminated;
+          btnCredit.addEventListener("click", () => {
+            const amt = toThousands(addM.value, addT.value);
+            if (amt <= 0) return;
+            creditPlayer(player.id, amt);
+            addM.value = "0";
+            addT.value = "0";
+          });
+
+          const btnDebit = document.createElement("button");
+          btnDebit.className = "btn warn";
+          btnDebit.textContent = "Списать";
+          btnDebit.disabled = player.eliminated;
+          btnDebit.addEventListener("click", () => {
+            const amt = toThousands(addM.value, addT.value);
+            if (amt <= 0) return;
+            debitPlayer(player.id, amt);
+            addM.value = "0";
+            addT.value = "0";
+          });
+
+          actions.append(btnCredit, btnDebit);
+
+          row.append(name, balance, amountBox, actions);
+          frag.appendChild(row);
+        });
+
+        els.playersList.innerHTML = "";
+        els.playersList.appendChild(frag);
+      }
+
+      function renderHistory() {
+        const frag = document.createDocumentFragment();
+        state.history.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-item";
+          const time = document.createElement("div");
+          time.className = "time";
+          time.textContent = item.time;
+          const desc = document.createElement("div");
+          desc.className = "desc";
+          desc.textContent = item.text;
+          row.append(time, desc);
+          frag.appendChild(row);
+        });
+        els.history.innerHTML = "";
+        els.history.appendChild(frag);
+      }
+
+      function renderTransferSelectors() {
+        const makeOption = (p) => {
+          const opt = document.createElement("option");
+          opt.value = String(p.id);
+          opt.textContent = p.name + (p.eliminated ? " (выбыл)" : "");
+          opt.disabled = p.eliminated;
+          return opt;
+        };
+        const fromSel = els.fromPlayer;
+        const toSel = els.toPlayer;
+        const fromVal = fromSel.value;
+        const toVal = toSel.value;
+        fromSel.innerHTML = "";
+        toSel.innerHTML = "";
+        state.players.forEach((p) => {
+          fromSel.appendChild(makeOption(p));
+          toSel.appendChild(makeOption(p));
+        });
+        if (fromVal) fromSel.value = fromVal;
+        if (toVal) toSel.value = toVal;
+      }
+
+      function render() {
+        renderPlayers();
+        renderHistory();
+        renderTransferSelectors();
+        renderGameStatus();
+        renderBoardSelectors();
+        renderBoard();
+      }
+
+      // --- Инициализация событий ---
+      els.addPlayerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = els.playerName.value.trim();
+        const startM = Number(
+          els.startMillions.value || START_MILLIONS_DEFAULT
+        );
+        const startT = Number(els.startThousands.value || 0);
+        const startThousands = toThousands(
+          Math.max(0, startM),
+          Math.max(0, startT)
+        );
+        addPlayer(name || `Игрок ${state.nextId}`, startThousands);
+        els.playerName.value = "";
+        els.startMillions.value = String(START_MILLIONS_DEFAULT);
+        els.startThousands.value = "0";
+        els.playerName.focus();
+      });
+
+      els.transferForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fromId = Number(els.fromPlayer.value);
+        const toId = Number(els.toPlayer.value);
+        const m = Number(els.transferMillions.value || 0);
+        const t = Number(els.transferThousands.value || 0);
+        const amount = toThousands(Math.max(0, m), Math.max(0, t));
+        if (!fromId || !toId || amount <= 0 || fromId === toId) return;
+        transfer(fromId, toId, amount);
+        els.transferMillions.value = "0";
+        els.transferThousands.value = "0";
+      });
+
+      els.resetBtn.addEventListener("click", () => {
+        const ok = confirm(
+          "Начать новую игру? Все текущие данные будут удалены."
+        );
+        if (!ok) return;
+        clearState();
+        state.players = [];
+        state.history = [];
+        state.nextId = 1;
+        state.createdAt = new Date().toISOString();
+        state.lastUpdatedAt = state.createdAt;
+        saveState();
+        render();
+      });
+
+      // --- Игровое поле: логика ---
+      function renderBoardSelectors() {
+        const sel = els.boardPlayer;
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = "";
+        state.players.forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = String(p.id);
+          opt.textContent = p.name + (p.eliminated ? " (выбыл)" : "");
+          opt.disabled = p.eliminated;
+          sel.appendChild(opt);
+        });
+        if (prev) sel.value = prev;
+        // если выбранный игрок выбыл/удалён — сбрасываем на первого активного
+        const current = state.players.find(
+          (p) => String(p.id) === sel.value && !p.eliminated
+        );
+        if (!current) {
+          const firstActive = state.players.find((p) => !p.eliminated);
+          sel.value = firstActive ? String(firstActive.id) : "";
+        }
+      }
+
+      function renderBoard() {
+        const container = els.board;
+        if (!container) return;
+        container.innerHTML = "";
+        const activePlayerId = Number(els.boardPlayer?.value || 0);
+        const activePlayer = state.players.find(
+          (p) => p.id === activePlayerId && !p.eliminated
+        );
+        const disabled = !activePlayer;
+        boardCells.forEach((cell) => {
+          const item = document.createElement("div");
+          item.className =
+            "cell " +
+            (cell.deltaThousands < 0 ? "negative" : "positive") +
+            (disabled ? " disabled" : "");
+          const title = document.createElement("div");
+          title.className = "cell-title";
+          title.textContent = cell.title;
+          const amount = document.createElement("div");
+          amount.className = "cell-amount";
+          amount.textContent =
+            (cell.deltaThousands < 0 ? "− " : "+ ") +
+            formatThousands(Math.abs(cell.deltaThousands));
+          item.append(title, amount);
+          if (!disabled) {
+            item.title = "Применить к: " + activePlayer.name;
+            item.addEventListener("click", () =>
+              landOnCell(activePlayer.id, cell)
+            );
+          }
+          container.appendChild(item);
+        });
+      }
+
+      function landOnCell(playerId, cell) {
+        const p = findPlayer(playerId);
+        if (!p || p.eliminated) return;
+        const before = p.balanceThousands;
+        p.balanceThousands += cell.deltaThousands;
+        const actionText = cell.deltaThousands >= 0 ? "получил" : "потерял";
+        addHistory(
+          `Игрок "${p.name}" встал на поле "${
+            cell.title
+          }": ${actionText} ${formatThousands(
+            Math.abs(cell.deltaThousands)
+          )} → баланс ${formatThousands(p.balanceThousands)}`
+        );
+        recalcElimination(p);
+        saveState();
+        render();
+      }
+
+      // --- Старт ---
+      (function bootstrap() {
+        const hadSaved = !!localStorage.getItem(STORAGE_KEY);
+        if (hadSaved) {
+          const cont = confirm("Найдена сохранённая игра. Продолжить?");
+          if (cont) {
+            if (!loadState()) {
+              // если сохранение битое — начать заново
+              state.createdAt = new Date().toISOString();
+              state.lastUpdatedAt = state.createdAt;
+              saveState();
+            }
+          } else {
+            clearState();
+            state.players = [];
+            state.history = [];
+            state.nextId = 1;
+            state.createdAt = new Date().toISOString();
+            state.lastUpdatedAt = state.createdAt;
+            saveState();
+          }
+        } else {
+          state.createdAt = new Date().toISOString();
+          state.lastUpdatedAt = state.createdAt;
+          saveState();
+        }
+
+        // Обновляющаяся подпись статуса времени без полного рендера
+        setInterval(renderGameStatus, 1000 * 30);
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
